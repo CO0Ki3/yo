@@ -17,7 +17,7 @@
 ### oh-my-zsh custom plugin
 
 ```sh
-git clone https://github.com/<USER>/yo ~/.oh-my-zsh/custom/plugins/yo
+git clone https://github.com/co0ki3/yo ~/.oh-my-zsh/custom/plugins/yo
 ```
 
 `~/.zshrc`의 `plugins=(...)`에 `yo` 추가:
@@ -29,13 +29,13 @@ plugins=(git yo)
 ### zinit
 
 ```zsh
-zinit light <USER>/yo
+zinit light CO0Ki3/yo
 ```
 
 ### antidote / antibody
 
 ```zsh
-<USER>/yo
+CO0Ki3/yo
 ```
 
 ## 동작 원리
