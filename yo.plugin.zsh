@@ -23,7 +23,15 @@ function _yo_read() {
   fi
   builtin read "$@"
 }
-function read() { _yo_read "$@"; }
+# _yo_read가 없는 셸에서도 안전하게 빌트인으로 폴백한다 — 일부 환경(예: Claude Code의
+# 셸 스냅샷)은 `_*` 함수를 걸러내서 래퍼만 남고 _yo_read가 사라진 상태가 될 수 있다.
+function read() {
+  if (( $+functions[_yo_read] )); then
+    _yo_read "$@"
+  else
+    builtin read "$@"
+  fi
+}
 
 () {
   emulate -L zsh
